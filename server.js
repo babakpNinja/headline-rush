@@ -108,14 +108,14 @@ function buildRounds(sources, hn) {
   return shuffle(rounds).slice(0, 10);
 }
 
-let cache = { at: 0, rounds: null };
+let cache = { at: 0, rounds: null, live: false };
 async function getGame() {
-  if (cache.rounds && Date.now() - cache.at < 5 * 60 * 1000) return { rounds: cache.rounds, cached: true };
+  if (cache.rounds && Date.now() - cache.at < 5 * 60 * 1000) return { rounds: cache.rounds, cached: true, live: cache.live };
   let sources = FALLBACK_SOURCES, hn = FALLBACK_HN, live = false;
   try { const g = await googleNews(); if (g.length >= 8) { sources = g; live = true; } } catch (e) { console.error('gnews', e.message); }
   try { const h = await hackerNews(); if (h.length >= 6) { hn = h; live = true; } } catch (e) { console.error('hn', e.message); }
   const rounds = buildRounds(sources, hn);
-  cache = { at: Date.now(), rounds };
+  cache = { at: Date.now(), rounds, live };
   return { rounds, live };
 }
 
