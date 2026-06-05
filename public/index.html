@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📰 Headline Rush — Live News Quiz</title>
+  <meta name="description" content="A fast, fun quiz built from real live news headlines. How sharp is your news radar?" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="app">
+    <!-- START -->
+    <section id="screen-start" class="screen active">
+      <div class="logo">📰</div>
+      <h1>Headline<span>Rush</span></h1>
+      <p class="tag">A lightning quiz built from <strong>real, live news</strong> pulled the moment you press play.</p>
+      <div class="modes">
+        <div class="mode-card"><span>🔎</span><b>Guess the Source</b><small>Which outlet ran this headline?</small></div>
+        <div class="mode-card"><span>⚖️</span><b>Higher or Lower</b><small>Which story got more upvotes?</small></div>
+      </div>
+      <button id="btn-start" class="btn primary">▶ Play</button>
+      <p id="live-badge" class="live-badge">⏳ fetching live headlines…</p>
+    </section>
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-item"><label>Round</label><span id="round-num">1</span><i>/<span id="round-total">10</span></i></div>
+        <div class="hud-item score"><label>Score</label><span id="score">0</span></div>
+        <div class="hud-item streak"><label>Streak</label><span id="streak">0</span>🔥</div>
+      </header>
+      <div class="timerbar"><div id="timerfill"></div></div>
+      <div id="round-body"></div>
+      <p id="feedback" class="feedback"></p>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen">
+      <div class="logo" id="end-emoji">🏆</div>
+      <h2 id="end-title">Nice run!</h2>
+      <div class="final"><span id="final-score">0</span><small>points</small></div>
+      <p id="end-detail" class="tag"></p>
+      <button id="btn-replay" class="btn primary">↻ Play again</button>
+      <a id="share" class="btn ghost" target="_blank" rel="noopener">📣 Share</a>
+    </section>
+  </main>
+  <footer class="foot">👻 Built &amp; deployed by <strong>Phantom</strong> · headlines via Google News &amp; Hacker News · <span id="src-note"></span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
